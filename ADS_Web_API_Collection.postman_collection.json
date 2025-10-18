@@ -1,0 +1,714 @@
+{
+	"info": {
+		"_postman_id": "ads-web-api-collection",
+		"name": "ADS Web API Collection",
+		"description": "Complete collection of APIs for the ADS Web Application including Patient and Address management endpoints",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "Patient APIs",
+			"item": [
+				{
+					"name": "Get All Patients",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/adsweb/api/v1/patients",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"adsweb",
+								"api",
+								"v1",
+								"patients"
+							]
+						},
+						"description": "Retrieve a list of all patients with their basic information and addresses"
+					},
+					"response": [
+						{
+							"name": "Success Response",
+							"originalRequest": {
+								"method": "GET",
+								"header": [
+									{
+										"key": "Accept",
+										"value": "application/json"
+									}
+								],
+								"url": {
+									"raw": "{{baseUrl}}/adsweb/api/v1/patients",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"adsweb",
+										"api",
+										"v1",
+										"patients"
+									]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								}
+							],
+							"cookie": [],
+							"body": "[\n    {\n        \"patientId\": 1,\n        \"firstName\": \"John\",\n        \"lastName\": \"Doe\",\n        \"phoneNumber\": \"123-456-7890\",\n        \"email\": \"john.doe@example.com\",\n        \"dateOfBirth\": \"1990-05-15\",\n        \"primaryAddress\": {\n            \"addressId\": 1,\n            \"street\": \"123 Main St\",\n            \"city\": \"Fairfield\",\n            \"state\": \"IA\",\n            \"zipCode\": \"52556\"\n        }\n    }\n]"
+						}
+					]
+				},
+				{
+					"name": "Get Patient by ID",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/adsweb/api/v1/patients/{{patientId}}",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"adsweb",
+								"api",
+								"v1",
+								"patients",
+								"{{patientId}}"
+							]
+						},
+						"description": "Retrieve a specific patient by their ID"
+					},
+					"response": [
+						{
+							"name": "Success Response",
+							"originalRequest": {
+								"method": "GET",
+								"header": [
+									{
+										"key": "Accept",
+										"value": "application/json"
+									}
+								],
+								"url": {
+									"raw": "{{baseUrl}}/adsweb/api/v1/patients/1",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"adsweb",
+										"api",
+										"v1",
+										"patients",
+										"1"
+									]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"patientId\": 1,\n    \"firstName\": \"John\",\n    \"lastName\": \"Doe\",\n    \"phoneNumber\": \"123-456-7890\",\n    \"email\": \"john.doe@example.com\",\n    \"dateOfBirth\": \"1990-05-15\",\n    \"primaryAddress\": {\n        \"addressId\": 1,\n        \"street\": \"123 Main St\",\n        \"city\": \"Fairfield\",\n        \"state\": \"IA\",\n        \"zipCode\": \"52556\"\n    }\n}"
+						},
+						{
+							"name": "Patient Not Found",
+							"originalRequest": {
+								"method": "GET",
+								"header": [
+									{
+										"key": "Accept",
+										"value": "application/json"
+									}
+								],
+								"url": {
+									"raw": "{{baseUrl}}/adsweb/api/v1/patients/999",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"adsweb",
+										"api",
+										"v1",
+										"patients",
+										"999"
+									]
+								}
+							},
+							"status": "Not Found",
+							"code": 404,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"message\": \"Patient with ID 999 not found\",\n    \"timestamp\": \"2024-01-15T10:30:00.000Z\"\n}"
+						}
+					]
+				},
+				{
+					"name": "Register New Patient",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"firstName\": \"Jane\",\n    \"lastName\": \"Smith\",\n    \"phoneNumber\": \"555-123-4567\",\n    \"email\": \"jane.smith@example.com\",\n    \"dateOfBirth\": \"1985-08-20\",\n    \"primaryAddress\": {\n        \"street\": \"456 Oak Avenue\",\n        \"city\": \"Cedar Rapids\",\n        \"state\": \"IA\",\n        \"zipCode\": \"52401\"\n    }\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/adsweb/api/v1/patients",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"adsweb",
+								"api",
+								"v1",
+								"patients"
+							]
+						},
+						"description": "Create a new patient with their address information"
+					},
+					"response": [
+						{
+							"name": "Success Response",
+							"originalRequest": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									},
+									{
+										"key": "Accept",
+										"value": "application/json"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"firstName\": \"Jane\",\n    \"lastName\": \"Smith\",\n    \"phoneNumber\": \"555-123-4567\",\n    \"email\": \"jane.smith@example.com\",\n    \"dateOfBirth\": \"1985-08-20\",\n    \"primaryAddress\": {\n        \"street\": \"456 Oak Avenue\",\n        \"city\": \"Cedar Rapids\",\n        \"state\": \"IA\",\n        \"zipCode\": \"52401\"\n    }\n}"
+								},
+								"url": {
+									"raw": "{{baseUrl}}/adsweb/api/v1/patients",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"adsweb",
+										"api",
+										"v1",
+										"patients"
+									]
+								}
+							},
+							"status": "Created",
+							"code": 201,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"patientId\": 2,\n    \"firstName\": \"Jane\",\n    \"lastName\": \"Smith\",\n    \"phoneNumber\": \"555-123-4567\",\n    \"email\": \"jane.smith@example.com\",\n    \"dateOfBirth\": \"1985-08-20\",\n    \"primaryAddress\": {\n        \"addressId\": 2,\n        \"street\": \"456 Oak Avenue\",\n        \"city\": \"Cedar Rapids\",\n        \"state\": \"IA\",\n        \"zipCode\": \"52401\"\n    }\n}"
+						},
+						{
+							"name": "Validation Error",
+							"originalRequest": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									},
+									{
+										"key": "Accept",
+										"value": "application/json"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"firstName\": \"\",\n    \"lastName\": \"Smith\",\n    \"phoneNumber\": \"555-123-4567\",\n    \"email\": \"jane.smith@example.com\",\n    \"dateOfBirth\": \"1985-08-20\",\n    \"primaryAddress\": {\n        \"street\": \"456 Oak Avenue\",\n        \"city\": \"Cedar Rapids\",\n        \"state\": \"IA\",\n        \"zipCode\": \"52401\"\n    }\n}"
+								},
+								"url": {
+									"raw": "{{baseUrl}}/adsweb/api/v1/patients",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"adsweb",
+										"api",
+										"v1",
+										"patients"
+									]
+								}
+							},
+							"status": "Bad Request",
+							"code": 400,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"message\": \"Patient First Name is required and cannot be null or empty string or blank spaces\",\n    \"timestamp\": \"2024-01-15T10:30:00.000Z\"\n}"
+						}
+					]
+				},
+				{
+					"name": "Update Patient",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"patientId\": {{patientId}},\n    \"firstName\": \"John Updated\",\n    \"lastName\": \"Doe Updated\",\n    \"phoneNumber\": \"999-888-7777\",\n    \"email\": \"john.updated@example.com\",\n    \"dateOfBirth\": \"1990-05-15\",\n    \"primaryAddress\": {\n        \"addressId\": 1,\n        \"street\": \"789 Updated Street\",\n        \"city\": \"Des Moines\",\n        \"state\": \"IA\",\n        \"zipCode\": \"50301\"\n    }\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/adsweb/api/v1/patient/{{patientId}}",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"adsweb",
+								"api",
+								"v1",
+								"patient",
+								"{{patientId}}"
+							]
+						},
+						"description": "Update an existing patient's information"
+					},
+					"response": [
+						{
+							"name": "Success Response",
+							"originalRequest": {
+								"method": "PUT",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									},
+									{
+										"key": "Accept",
+										"value": "application/json"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"patientId\": 1,\n    \"firstName\": \"John Updated\",\n    \"lastName\": \"Doe Updated\",\n    \"phoneNumber\": \"999-888-7777\",\n    \"email\": \"john.updated@example.com\",\n    \"dateOfBirth\": \"1990-05-15\",\n    \"primaryAddress\": {\n        \"addressId\": 1,\n        \"street\": \"789 Updated Street\",\n        \"city\": \"Des Moines\",\n        \"state\": \"IA\",\n        \"zipCode\": \"50301\"\n    }\n}"
+								},
+								"url": {
+									"raw": "{{baseUrl}}/adsweb/api/v1/patient/1",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"adsweb",
+										"api",
+										"v1",
+										"patient",
+										"1"
+									]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"patientId\": 1,\n    \"firstName\": \"John Updated\",\n    \"lastName\": \"Doe Updated\",\n    \"phoneNumber\": \"999-888-7777\",\n    \"email\": \"john.updated@example.com\",\n    \"dateOfBirth\": \"1990-05-15\",\n    \"primaryAddress\": {\n        \"addressId\": 1,\n        \"street\": \"789 Updated Street\",\n        \"city\": \"Des Moines\",\n        \"state\": \"IA\",\n        \"zipCode\": \"50301\"\n    }\n}"
+						},
+						{
+							"name": "Patient Not Found",
+							"originalRequest": {
+								"method": "PUT",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									},
+									{
+										"key": "Accept",
+										"value": "application/json"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"patientId\": 999,\n    \"firstName\": \"John Updated\",\n    \"lastName\": \"Doe Updated\",\n    \"phoneNumber\": \"999-888-7777\",\n    \"email\": \"john.updated@example.com\",\n    \"dateOfBirth\": \"1990-05-15\",\n    \"primaryAddress\": {\n        \"addressId\": 1,\n        \"street\": \"789 Updated Street\",\n        \"city\": \"Des Moines\",\n        \"state\": \"IA\",\n        \"zipCode\": \"50301\"\n    }\n}"
+								},
+								"url": {
+									"raw": "{{baseUrl}}/adsweb/api/v1/patient/999",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"adsweb",
+										"api",
+										"v1",
+										"patient",
+										"999"
+									]
+								}
+							},
+							"status": "Not Found",
+							"code": 404,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"message\": \"Patient with ID 999 not found\",\n    \"timestamp\": \"2024-01-15T10:30:00.000Z\"\n}"
+						}
+					]
+				},
+				{
+					"name": "Delete Patient",
+					"request": {
+						"method": "DELETE",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/adsweb/api/v1/patient/{{patientId}}",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"adsweb",
+								"api",
+								"v1",
+								"patient",
+								"{{patientId}}"
+							]
+						},
+						"description": "Delete a patient by their ID"
+					},
+					"response": [
+						{
+							"name": "Success Response",
+							"originalRequest": {
+								"method": "DELETE",
+								"header": [
+									{
+										"key": "Accept",
+										"value": "application/json"
+									}
+								],
+								"url": {
+									"raw": "{{baseUrl}}/adsweb/api/v1/patient/1",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"adsweb",
+										"api",
+										"v1",
+										"patient",
+										"1"
+									]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"message\": \"Patient with ID 1 has been successfully deleted\",\n    \"patientName\": \"John Doe\"\n}"
+						},
+						{
+							"name": "Patient Not Found",
+							"originalRequest": {
+								"method": "DELETE",
+								"header": [
+									{
+										"key": "Accept",
+										"value": "application/json"
+									}
+								],
+								"url": {
+									"raw": "{{baseUrl}}/adsweb/api/v1/patient/999",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"adsweb",
+										"api",
+										"v1",
+										"patient",
+										"999"
+									]
+								}
+							},
+							"status": "Not Found",
+							"code": 404,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"message\": \"Patient with ID 999 not found\",\n    \"timestamp\": \"2024-01-15T10:30:00.000Z\"\n}"
+						}
+					]
+				},
+				{
+					"name": "Search Patients",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/adsweb/api/v1/patient/search/{{searchString}}",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"adsweb",
+								"api",
+								"v1",
+								"patient",
+								"search",
+								"{{searchString}}"
+							]
+						},
+						"description": "Search patients by name or other criteria"
+					},
+					"response": [
+						{
+							"name": "Success Response",
+							"originalRequest": {
+								"method": "GET",
+								"header": [
+									{
+										"key": "Accept",
+										"value": "application/json"
+									}
+								],
+								"url": {
+									"raw": "{{baseUrl}}/adsweb/api/v1/patient/search/John",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"adsweb",
+										"api",
+										"v1",
+										"patient",
+										"search",
+										"John"
+									]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								}
+							],
+							"cookie": [],
+							"body": "[\n    {\n        \"patientId\": 1,\n        \"firstName\": \"John\",\n        \"lastName\": \"Doe\",\n        \"phoneNumber\": \"123-456-7890\",\n        \"email\": \"john.doe@example.com\",\n        \"dateOfBirth\": \"1990-05-15\",\n        \"primaryAddress\": {\n            \"addressId\": 1,\n            \"street\": \"123 Main St\",\n            \"city\": \"Fairfield\",\n            \"state\": \"IA\",\n            \"zipCode\": \"52556\"\n        }\n    }\n]"
+						},
+						{
+							"name": "No Results Found",
+							"originalRequest": {
+								"method": "GET",
+								"header": [
+									{
+										"key": "Accept",
+										"value": "application/json"
+									}
+								],
+								"url": {
+									"raw": "{{baseUrl}}/adsweb/api/v1/patient/search/NonExistentPatient",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"adsweb",
+										"api",
+										"v1",
+										"patient",
+										"search",
+										"NonExistentPatient"
+									]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								}
+							],
+							"cookie": [],
+							"body": "[]"
+						}
+					]
+				}
+			],
+			"description": "APIs for managing patient records including CRUD operations and search functionality"
+		},
+		{
+			"name": "Address APIs",
+			"item": [
+				{
+					"name": "Get All Addresses",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/adsweb/api/v1/addresses",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"adsweb",
+								"api",
+								"v1",
+								"addresses"
+							]
+						},
+						"description": "Retrieve a list of all addresses with their associated patient information"
+					},
+					"response": [
+						{
+							"name": "Success Response",
+							"originalRequest": {
+								"method": "GET",
+								"header": [
+									{
+										"key": "Accept",
+										"value": "application/json"
+									}
+								],
+								"url": {
+									"raw": "{{baseUrl}}/adsweb/api/v1/addresses",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"adsweb",
+										"api",
+										"v1",
+										"addresses"
+									]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								}
+							],
+							"cookie": [],
+							"body": "[\n    {\n        \"addressId\": 1,\n        \"street\": \"123 Main St\",\n        \"city\": \"Fairfield\",\n        \"state\": \"IA\",\n        \"zipCode\": \"52556\",\n        \"patient\": {\n            \"patientId\": 1,\n            \"firstName\": \"John\",\n            \"lastName\": \"Doe\",\n            \"phoneNumber\": \"123-456-7890\",\n            \"email\": \"john.doe@example.com\",\n            \"dateOfBirth\": \"1990-05-15\",\n            \"primaryAddress\": {\n                \"addressId\": 1,\n                \"street\": \"123 Main St\",\n                \"city\": \"Fairfield\",\n                \"state\": \"IA\",\n                \"zipCode\": \"52556\"\n            }\n        }\n    }\n]"
+						}
+					]
+				}
+			],
+			"description": "APIs for managing address information"
+		}
+	],
+	"variable": [
+		{
+			"key": "baseUrl",
+			"value": "http://localhost:8080",
+			"type": "string",
+			"description": "Base URL for the ADS Web API"
+		},
+		{
+			"key": "patientId",
+			"value": "1",
+			"type": "string",
+			"description": "Sample patient ID for testing"
+		},
+		{
+			"key": "searchString",
+			"value": "John",
+			"type": "string",
+			"description": "Sample search string for patient search"
+		}
+	]
+}
